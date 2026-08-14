@@ -1,4 +1,11 @@
 ﻿using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+using FMOD;
+using PulseAudioHelper.Core;
+
 
 namespace Celeste.Mod.PulseAudioHelper;
 
@@ -26,10 +33,21 @@ public class PulseAudioHelperModule : EverestModule {
     }
 
     public override void Load() {
-        // TODO: apply any hooks that should always be active
+        On.FMOD.System.setDriver += patch_FMOD_System_setDriver;
     }
 
     public override void Unload() {
-        // TODO: unapply any hooks applied in Load()
+        On.FMOD.System.setDriver -= patch_FMOD_System_setDriver;
+    }
+    
+    private static RESULT patch_FMOD_System_setDriver(On.FMOD.System.orig_setDriver orig, FMOD.System self, int driver) {
+        var nameBuilder = new StringBuilder(256);
+        var result = self.getDriverInfo(driver, nameBuilder, 256, out _, out _, out _, out _);
+        
+        result.CheckFMOD();
+
+        var driverName = nameBuilder.ToString();
+
+        return RESULT.OK;
     }
 }
