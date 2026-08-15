@@ -1,10 +1,10 @@
 using System.Collections;
 using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
-using PulseAudioHelper.Core.Helpers;
+using Celeste.Mod.PulseAudioHelper.Core.Helpers;
 using TerraFX.Interop;
 
-namespace PulseAudioHelper.Core.Structs;
+namespace Celeste.Mod.PulseAudioHelper.Core.Structs;
 
 public record Proplist : IReadOnlyDictionary<string, string> {
     private IReadOnlyDictionary<string, string> _dictionary;

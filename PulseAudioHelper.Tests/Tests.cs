@@ -1,14 +1,28 @@
-using PulseAudioHelper.Core;
-using PulseAudioHelper.Core.Structs;
+using Celeste.Mod.PulseAudioHelper.Core;
+using Celeste.Mod.PulseAudioHelper.Core.Structs;
+using TerraFX.Interop;
 
 namespace Celeste.Mod.PulseAudioHelper.Tests;
 
-public class UnitTest1 {
+public class Tests {
     [Fact]
-    public async unsafe Task Test1() {
+    public void ExitingWorks() {
         var ctx = new PulseContext("buh");
 
-        unsafe IEnumerator<PulseContext.Diver> Zorg(PulseContext.MainloopContext loop) {
+        IEnumerator<PulseContext.Diver> Zorg(PulseContext.MainloopContext loop) {
+            yield break;
+        }
+        
+        ctx.Run(Zorg);
+        
+        Assert.True(true);
+    }
+    
+    [Fact]
+    public void MovingWorks() {
+        var ctx = new PulseContext("buh");
+
+        IEnumerator<PulseContext.Diver> Zorg(PulseContext.MainloopContext loop) {
             while (true) {
                 yield return loop.WaitForStateChange(out var result);
 
@@ -59,7 +73,7 @@ public class UnitTest1 {
                 throw new Exception("????");
             
             ctx.MoveSinkInput(musicSinkInput.Index, musicSink.Index);
-            yield return loop.WaitForMoveSinkInput();            
+            yield return loop.WaitForMoveSinkInput();
             
             ctx.MoveSinkInput(sfxSinkInput.Index, sfxSink.Index);
             yield return loop.WaitForMoveSinkInput();

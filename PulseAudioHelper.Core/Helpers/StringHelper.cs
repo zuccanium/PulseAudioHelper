@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace PulseAudioHelper.Core.Helpers;
+namespace Celeste.Mod.PulseAudioHelper.Core.Helpers;
 
 public static class StringHelper {
     public static unsafe string FromCString(sbyte* str)

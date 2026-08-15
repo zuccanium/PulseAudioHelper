@@ -2,13 +2,19 @@
 
     <PropertyGroup>
         <TargetFramework>net8.0</TargetFramework>
+        <AssemblyName>PulseAudioHelper.Core</AssemblyName>
+        <RootNamespace>Celeste.Mod.PulseAudioHelper.Core</RootNamespace>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="TerraFX.Interop.PulseAudio" Version="13.0.0-beta1" />
+<!--        <ProjectReference Include="../terrafx.interop.pulseaudio/sources/Interop/PulseAudio/TerraFX.Interop.PulseAudio.csproj" />-->
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="TerraFX.Interop.PulseAudio" Version="13.0.0-beta2" />
+    </ItemGroup>
+    
 </Project>

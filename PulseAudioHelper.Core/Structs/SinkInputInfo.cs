@@ -1,7 +1,7 @@
-using PulseAudioHelper.Core.Helpers;
+using Celeste.Mod.PulseAudioHelper.Core.Helpers;
 using TerraFX.Interop;
 
-namespace PulseAudioHelper.Core.Structs;
+namespace Celeste.Mod.PulseAudioHelper.Core.Structs;
 
 public record SinkInputInfo {
     public required uint Index { get; init; }

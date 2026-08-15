@@ -1,4 +1,4 @@
-namespace PulseAudioHelper.Core.Structs;
+namespace Celeste.Mod.PulseAudioHelper.Core.Structs;
 
 public enum ContextState {
     Unconnected,

@@ -1,10 +1,10 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using PulseAudioHelper.Core.Structs;
+using Celeste.Mod.PulseAudioHelper.Core.Structs;
 using TerraFX.Interop;
 
-namespace PulseAudioHelper.Core;
+namespace Celeste.Mod.PulseAudioHelper.Core;
 
 public unsafe class PulseContext : IDisposable {
     public class DiveResult<T> {
@@ -76,7 +76,7 @@ public unsafe class PulseContext : IDisposable {
         _contexts.Remove(_ctx);
     }
 
-    public void Run(Func<MainloopContext, IEnumerator<Diver>> func) {
+    public int Run(Func<MainloopContext, IEnumerator<Diver>> func) {
         var context = new MainloopContext(this);
         
         _enumerator = func(context);
@@ -84,8 +84,18 @@ public unsafe class PulseContext : IDisposable {
         ResumeEnumerator();
         
         var retval = 0;
+
+        if (Pulse.pa_mainloop_run(_mainloop, &retval) < 0)
+            throw new Exception("mainloop failed!");
         
-        Pulse.pa_mainloop_run(_mainloop, &retval);
+        // finish
+        Pulse.pa_context_disconnect(_ctx);
+        Pulse.pa_context_unref(_ctx);
+        
+        Pulse.pa_signal_done();
+        Pulse.pa_mainloop_free(_mainloop);
+
+        return retval;
     }
 
     public void GetSinkInfoList()
@@ -101,7 +111,9 @@ public unsafe class PulseContext : IDisposable {
         if (_enumerator is null)
             return;
         
-        _enumerator.MoveNext();
+        if (!_enumerator.MoveNext())
+            Pulse.pa_mainloop_quit(_mainloop, 0);
+        
         _currentWaitInstruction = _enumerator.Current;
     }
 
