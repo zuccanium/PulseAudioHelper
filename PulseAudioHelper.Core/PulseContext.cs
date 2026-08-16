@@ -22,6 +22,7 @@ public unsafe class PulseContext : IDisposable {
     private class StateChangeInfoDiver : Diver<ContextState>;
     private class SinkInfoReceivedDiver : Diver<ListItemPacket<SinkInfo>>;
     private class SinkInputInfoReceivedDiver : Diver<ListItemPacket<SinkInputInfo>>;
+    private class ServerInfoDiver : Diver<ServerInfo>;
 
     private class MoveSinkInputDiver : Diver;
     
@@ -40,6 +41,9 @@ public unsafe class PulseContext : IDisposable {
 
         public Diver WaitForSinkInputInfo(out DiveResult<ListItemPacket<SinkInputInfo>> sinkInputInfo)
             => new SinkInputInfoReceivedDiver { Result = sinkInputInfo = new() };
+
+        public Diver WaitForServerInfo(out DiveResult<ServerInfo> serverInfo)
+            => new ServerInfoDiver { Result = serverInfo = new() };
 
         public Diver WaitForMoveSinkInput()
             => new MoveSinkInputDiver();
@@ -104,6 +108,9 @@ public unsafe class PulseContext : IDisposable {
     public void GetSinkInputInfoList()
         => Pulse.pa_context_get_sink_input_info_list(_ctx, &SinkInputInfoCallback, null);
 
+    public void GetServerInfo()
+        => Pulse.pa_context_get_server_info(_ctx, &ServerInfoCallback, null);
+
     public void MoveSinkInput(uint sinkInputIndex, uint targetSinkIndex)
         => Pulse.pa_context_move_sink_input_by_index(_ctx, sinkInputIndex, targetSinkIndex, &SimpleCallback, null);
     
@@ -161,6 +168,18 @@ public unsafe class PulseContext : IDisposable {
             return;
         
         diver.Result.Value = new ListItemPacket<SinkInputInfo>(info != null ? SinkInputInfo.FromRaw(info) : null, isLast == 1);
+        
+        instance.ResumeEnumerator();
+    }
+    
+    [UnmanagedCallersOnly]
+    private static void ServerInfoCallback(nint ctx, pa_server_info* info, void* userdata) {
+        var instance = _contexts[ctx];
+
+        if (instance._currentWaitInstruction is not ServerInfoDiver diver)
+            return;
+
+        diver.Result.Value = ServerInfo.FromRaw(info);
         
         instance.ResumeEnumerator();
     }
