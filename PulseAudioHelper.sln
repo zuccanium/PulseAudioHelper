@@ -2,6 +2,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PulseAudioHelper", "Source\PulseAudioHelper.csproj", "{472281A7-9373-412A-8E8E-5B603857A9D6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PulseAudioHelper.Tests", "PulseAudioHelper.Tests\PulseAudioHelper.Tests.csproj", "{2EB5B969-FC28-417E-9138-E37AA1F49868}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PulseAudioHelper.Core", "PulseAudioHelper.Core\PulseAudioHelper.Core.csproj", "{E12B3055-64DB-4290-9674-F019A55775FE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +16,13 @@ Global
 		{472281A7-9373-412A-8E8E-5B603857A9D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{472281A7-9373-412A-8E8E-5B603857A9D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{472281A7-9373-412A-8E8E-5B603857A9D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2EB5B969-FC28-417E-9138-E37AA1F49868}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2EB5B969-FC28-417E-9138-E37AA1F49868}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2EB5B969-FC28-417E-9138-E37AA1F49868}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2EB5B969-FC28-417E-9138-E37AA1F49868}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E12B3055-64DB-4290-9674-F019A55775FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E12B3055-64DB-4290-9674-F019A55775FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E12B3055-64DB-4290-9674-F019A55775FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E12B3055-64DB-4290-9674-F019A55775FE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
